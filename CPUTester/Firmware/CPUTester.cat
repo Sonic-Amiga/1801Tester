@@ -1,0 +1,10 @@
+# Данный скрипт генерирует hex-файл с абсолютным адресом, пригодный для зашивки
+# с помощью STM32CubeProgrammer.
+#
+# Этот файл содержит только тест-ПЗУ и может быть записан в РЕ-мулятор поверх общей
+# прошивки (ROM_Images)
+#
+CPUTester.rom -Binary -offset 0x08008000
+-generate 0x0800A002 0x0800A010 -repeat-string %00%FF%FF%FF%FF%FF%FF%FF%FF%FF%FF%FF%FF%FF
+
+-o CPUTester.hex -Intel -obs=64
